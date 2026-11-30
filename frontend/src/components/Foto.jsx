@@ -13,10 +13,10 @@ function useUrl(foto) {
 export function Miniatura({ foto }) {
   const url = useUrl(foto);
   if (!foto) return <span className="miniatura sem" aria-hidden="true" />;
-  return url ? <img className="miniatura" src={url} alt="" loading="lazy" /> : <span className="miniatura sem" aria-hidden="true" />;
+  return url ? <img className="miniatura" src={url} alt="" loading="lazy" decoding="async" /> : <span className="miniatura sem" aria-hidden="true" />;
 }
 export default function Foto({ foto }) {
   const url = useUrl(foto);
   if (!url) return <div className="foto-ativ vazia" />;
-  return <a href={url} target="_blank" rel="noreferrer" title="Abrir em tamanho original"><img className="foto-ativ" src={url} alt={foto.titulo || "Foto da atividade"} loading="lazy" /></a>;
+  return <a href={url} target="_blank" rel="noreferrer" title="Abrir em tamanho original"><img className="foto-ativ" src={url} alt={foto.titulo || "Foto da atividade"} loading="lazy" decoding="async" /></a>;
 }

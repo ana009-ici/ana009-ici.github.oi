@@ -1,18 +1,9 @@
 const { supabase, erro, ok, portfolio } = require("./crud");
+const { assinarListas } = require("./urls");
 const { SECOES, SECOES_SENAI } = require("../config/secoes");
 const EMB = { sesi: "*, ev:evidencias_paginas(*)", senai: "*", proj: "*, ev:evidencias_senai(*)" };
-async function assinarFotos(i) {
-  for (const a of i.conteudo?.atividades || []) for (const f of a.fotos || []) {
-    const { data } = await supabase.storage.from("evidencias").createSignedUrl(f.arquivo_path, 3600);
-    f.url = data?.signedUrl;
-  }
-}
 async function assinar(lista) {
-  for (const i of lista || []) await assinarFotos(i);
-  for (const i of lista || []) for (const e of i.ev || []) {
-    const { data } = await supabase.storage.from("evidencias").createSignedUrl(e.arquivo_path, 3600);
-    e.url = data?.signedUrl;
-  }
+  await assinarListas([lista]);
   return lista;
 }
 module.exports = {

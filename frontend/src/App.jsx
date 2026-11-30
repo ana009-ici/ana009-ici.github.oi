@@ -1,37 +1,39 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
-import AuthLayout from "./layouts/AuthLayout";
-import AlunoLayout from "./layouts/AlunoLayout";
-import ProfessorLayout from "./layouts/ProfessorLayout";
-import Login from "./pages/auth/Login";
-import Cadastro from "./pages/auth/Cadastro";
-import RecuperarSenha from "./pages/auth/RecuperarSenha";
-import Inicio from "./pages/aluno/Inicio";
-import Perfil from "./pages/aluno/Perfil";
-import Progresso from "./pages/aluno/Progresso";
-import Configuracoes from "./pages/aluno/Configuracoes";
-import Areas from "./pages/sesi/Areas";
-import Secoes from "./pages/sesi/Secoes";
-import Secao from "./pages/sesi/Secao";
-import RegistroDetalhe from "./pages/sesi/RegistroDetalhe";
-import Unidades from "./pages/senai/Unidades";
-import RegistrosSENAI from "./pages/senai/Registros";
-import Projetos from "./pages/senai/Projetos";
-import ProjetoDetalhe from "./pages/senai/ProjetoDetalhe";
-import Dashboard from "./pages/professor/Dashboard";
-import Alunos from "./pages/professor/Alunos";
-import PortfolioAluno from "./pages/professor/PortfolioAluno";
-import Avaliacao from "./pages/professor/Avaliacao";
+const AuthLayout = lazy(() => import("./layouts/AuthLayout"));
+const AlunoLayout = lazy(() => import("./layouts/AlunoLayout"));
+const ProfessorLayout = lazy(() => import("./layouts/ProfessorLayout"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const Cadastro = lazy(() => import("./pages/auth/Cadastro"));
+const RecuperarSenha = lazy(() => import("./pages/auth/RecuperarSenha"));
+const Inicio = lazy(() => import("./pages/aluno/Inicio"));
+const Perfil = lazy(() => import("./pages/aluno/Perfil"));
+const Progresso = lazy(() => import("./pages/aluno/Progresso"));
+const Configuracoes = lazy(() => import("./pages/aluno/Configuracoes"));
+const Areas = lazy(() => import("./pages/sesi/Areas"));
+const Secoes = lazy(() => import("./pages/sesi/Secoes"));
+const Secao = lazy(() => import("./pages/sesi/Secao"));
+const RegistroDetalhe = lazy(() => import("./pages/sesi/RegistroDetalhe"));
+const Unidades = lazy(() => import("./pages/senai/Unidades"));
+const RegistrosSENAI = lazy(() => import("./pages/senai/Registros"));
+const Projetos = lazy(() => import("./pages/senai/Projetos"));
+const ProjetoDetalhe = lazy(() => import("./pages/senai/ProjetoDetalhe"));
+const Dashboard = lazy(() => import("./pages/professor/Dashboard"));
+const Alunos = lazy(() => import("./pages/professor/Alunos"));
+const PortfolioAluno = lazy(() => import("./pages/professor/PortfolioAluno"));
+const Avaliacao = lazy(() => import("./pages/professor/Avaliacao"));
 
 import PublicoLayout from "./layouts/PublicoLayout";
 import PublicoInicio from "./pages/publico/Inicio";
 import PublicoPerfil from "./pages/publico/QuemSouEu";
 import PublicoSesi from "./pages/publico/Sesi";
 import PublicoSenai from "./pages/publico/Senai";
-import Midias from "./pages/aluno/Midias";
+const Midias = lazy(() => import("./pages/aluno/Midias"));
 
 export default function App() {
   return (
+    <Suspense fallback={<p style={{ padding: 24 }}>Carregando…</p>}>
     <Routes>
       <Route path="/publico" element={<PublicoLayout />}>
         <Route index element={<PublicoInicio />} />
@@ -69,5 +71,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/publico" replace />} />
     </Routes>
+    </Suspense>
   );
 }
